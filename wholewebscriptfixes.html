@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Slay Browser</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #171717, #050505 60%);
+      color: white;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: rgba(98, 0, 255, 0.18);
+      filter: blur(120px);
+      top: -200px;
+      right: -100px;
+      z-index: -1;
+      animation: floatGlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatGlow {
+      from {
+        transform: translateY(0px);
+      }
+
+      to {
+        transform: translateY(40px);
+      }
+    }
+
+    nav {
+      width: 100%;
+      padding: 24px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(18px);
+      background: rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      z-index: 999;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.85);
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      padding: 120px 20px 80px;
+    }
+
+    .hero-badge {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 30px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-size: 82px;
+      font-weight: 800;
+      line-height: 1;
+      max-width: 1000px;
+      margin-bottom: 25px;
+      background: linear-gradient(90deg, #ffffff, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: rgba(255,255,255,0.72);
+      font-size: 20px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .download-btn {
+      padding: 18px 34px;
+      border-radius: 18px;
+      border: none;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: white;
+      transition: 0.35s;
+      box-shadow: 0 0 40px rgba(124, 58, 237, 0.45);
+    }
+
+    .download-btn:hover {
+      transform: translateY(-5px) scale(1.03);
+    }
+
+    .secondary-btn {
+      padding: 18px 34px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: white;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .browser-preview {
+      margin-top: 90px;
+      width: 92%;
+      max-width: 1300px;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 80px rgba(124,58,237,0.15);
+    }
+
+    .topbar {
+      padding: 16px 24px;
+      background: rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #666;
+    }
+
+    .preview-content {
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .preview-content h2 {
+      font-size: 58px;
+      margin-bottom: 20px;
+    }
+
+    .preview-content p {
+      font-size: 20px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .features {
+      padding: 140px 40px;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-title h2 {
+      font-size: 58px;
+      margin-bottom: 20px;
+    }
+
+    .section-title p {
+      color: rgba(255,255,255,0.7);
+      font-size: 20px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      padding: 40px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.35s;
+      backdrop-filter: blur(18px);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(124,58,237,0.5);
+      box-shadow: 0 0 40px rgba(124,58,237,0.18);
+    }
+
+    .feature-icon {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #8b5cf6;
+    }
+
+    .feature-card h3 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+    }
+
+    .download-section {
+      padding: 120px 20px;
+      text-align: center;
+    }
+
+    .download-box {
+      max-width: 850px;
+      margin: auto;
+      padding: 70px;
+      border-radius: 34px;
+      background: linear-gradient(
+        135deg,
+        rgba(124,58,237,0.16),
+        rgba(37,99,235,0.12)
+      );
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(25px);
+    }
+
+    .download-box h2 {
+      font-size: 58px;
+      margin-bottom: 18px;
+    }
+
+    .download-box p {
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 36px;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 40px;
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    @media(max-width: 900px) {
+
+      .hero h1 {
+        font-size: 56px;
+      }
+
+      .section-title h2,
+      .download-box h2,
+      .preview-content h2 {
+        font-size: 42px;
+      }
+
+      nav {
+        padding: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-glow"></div>
+
+  <nav>
+
+    <div class="logo">Slay</div>
+
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#about">About</a>
+    </div>
+
+  </nav>
+
+  <section class="hero">
+
+    <div class="hero-badge">
+      Powered by Chromium + Electron
+    </div>
+
+    <h1>The Future of Browsing is Here.</h1>
+
+    <p>
+      Slay is a futuristic Chromium-based browser designed for speed,
+      style, privacy, and next-generation performance.
+    </p>
+
+    <div class="buttons">
+
+      <button class="download-btn" onclick="downloadSlay()">
+        Download Slay
+      </button>
+
+      <button class="secondary-btn">
+        Watch Preview
+      </button>
+
+    </div>
+
+    <div class="browser-preview">
+
+      <div class="topbar">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="preview-content">
+
+        <h2>Beautiful. Fast. Powerful.</h2>
+
+        <p>
+          Built for creators, gamers, developers, and modern users.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="features" id="features">
+
+    <div class="section-title">
+
+      <h2>Why Choose Slay?</h2>
+
+      <p>
+        A premium browser experience built with modern technologies.
+      </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+
+        <div class="feature-icon">Fast</div>
+
+        <h3>Lightning Fast</h3>
+
+        <p>
+          Chromium-powered engine optimized for ultra-fast browsing
+          and smooth performance.
+        </p>
+
+      </div>
+
+      <div class="feature-card">
+
+        <div class="feature-icon">Modern</div>
+
+        <h3>Modern UI</h3>
+
+        <p>
+          Premium glassmorphism interface inspired by Arc,
+          Opera GX, and futuristic design systems.
+        </p>
+
+      </div>
+
+      <div class="feature-card">
+
+        <div class="feature-icon">Secure</div>
+
+        <h3>Secure</h3>
+
+        <p>
+          Secure Electron architecture with sandboxing,
+          isolated contexts, and protected sessions.
+        </p>
+
+      </div>
+
+      <div class="feature-card">
+
+        <div class="feature-icon">Downloads</div>
+
+        <h3>Smart Downloads</h3>
+
+        <p>
+          Powerful download manager with progress tracking,
+          pause/resume, and organized storage.
+        </p>
+
+      </div>
+
+      <div class="feature-card">
+
+        <div class="feature-icon">Effects</div>
+
+        <h3>Beautiful Effects</h3>
+
+        <p>
+          Smooth animations, neon glow effects,
+          floating UI, and immersive browsing aesthetics.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="download-section" id="download">
+
+    <div class="download-box">
+
+      <h2>Download Slay Browser</h2>
+
+      <p>
+        Experience a new era of browsing with Chromium performance
+        and futuristic design.
+      </p>
+
+      <button class="download-btn" onclick="downloadSlay()">
+        Download for Windows
+      </button>
+
+    </div>
+
+  </section>
+
+  <footer id="about">
+    © 2026 Slay Browser. Built with Chromium + Electron.
+  </footer>
+
+  <script>
+
+    function downloadSlay() {
+
+      const tempTab = window.open(
+        "https://gofile.io/d/G3VxDn",
+        "_blank"
+      );
+
+   
+    }
+
+  </script>
+
+</body>
+</html>
